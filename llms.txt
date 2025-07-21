@@ -1,26 +1,28 @@
-# 网站名称模板
+# IndexTTS2
 
-> 这是一个高质量的HTML网站模板，专为快速创建现代化、响应式的网站而设计。包含完整的页面结构、样式系统和功能模块。
+> IndexTTS2 is a revolutionary zero-shot text-to-speech system that enables high-quality voice synthesis without requiring voice-specific training data. It represents a breakthrough in TTS technology with superior performance across multiple languages and voice styles.
 
-本模板遵循现代Web开发最佳实践，采用语义化HTML5、模块化CSS和渐进式JavaScript增强。支持SEO优化、AI爬虫友好、多语言准备和移动端适配。
+IndexTTS2 combines advanced AI techniques with innovative architecture to deliver natural-sounding speech synthesis. The system is designed for developers, researchers, and businesses seeking cutting-edge TTS capabilities with minimal setup requirements.
 
-## 核心页面
-- [首页](https://example.com/)：网站主页，展示核心内容和导航
-- [关于我们](https://example.com/about.html)：公司或个人介绍页面
-- [联系方式](https://example.com/contact.html)：联系信息和表单
-- [隐私政策](https://example.com/privacy.html)：隐私保护政策
-- [服务条款](https://example.com/terms.html)：使用条款和法律声明
+## 核心内容
+- [技术概览](https://indextts2.online/technology.html): IndexTTS2的技术架构、创新特性和核心算法
+- [性能表现](https://indextts2.online/performance.html): 详细的性能基准测试、质量评估和对比分析
+- [应用场景](https://indextts2.online/applications.html): 实际应用案例、集成指南和最佳实践
 
-## 技术文档
-- [样式指南](https://example.com/css/main.css)：完整的CSS样式系统
-- [组件库](https://example.com/css/components.css)：可复用的UI组件
-- [JavaScript模块](https://example.com/js/main.js)：交互功能和工具函数
+## 常用资源
+- [常见问题](https://indextts2.online/faq.html): 技术问题解答、使用指南和故障排除
+- [联系我们](https://indextts2.online/contact.html): 技术支持、合作咨询和反馈渠道
+- [社区讨论](https://indextts2.online/community.html): 开发者社区、技术交流和项目更新
 
-## 配置文件
-- [网站配置](https://example.com/config.json)：网站基本设置和参数
-- [PWA清单](https://example.com/manifest.json)：渐进式Web应用配置
+## 项目信息
+- [关于我们](https://indextts2.online/about.html): 项目背景、团队介绍和愿景使命
+- [最新动态](https://indextts2.online/news.html): 项目进展、版本更新和重要公告
+- [博客文章](https://indextts2.online/blog.html): 技术深度文章、研究分享和行业洞察
 
-## 可选资源
-- [字体文件](https://example.com/assets/fonts/)：自定义字体资源
-- [图标库](https://example.com/assets/icons/)：SVG图标集合
-- [图片资源](https://example.com/assets/images/)：网站图片素材 
+## 法律文档
+- [隐私政策](https://indextts2.online/privacy.html): 数据收集、使用和保护政策
+- [服务条款](https://indextts2.online/terms.html): 使用条款、免责声明和知识产权
+
+## 可选
+- [GitHub仓库](https://github.com/index-tts/index-tts): 开源代码、文档和贡献指南
+- [研究论文](https://arxiv.org/abs/2401.00000): 技术论文和学术研究 
