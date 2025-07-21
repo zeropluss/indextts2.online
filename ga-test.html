@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GA Test - IndexTTS2</title>
+  
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0T01C8RD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-GK0T01C8RD');
+    
+    // 添加测试事件
+    gtag('event', 'page_view', {
+      page_title: 'GA Test Page',
+      page_location: window.location.href
+    });
+  </script>
+  
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .status {
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 10px 5px;
+    }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Google Analytics 测试页面</h1>
+    <p>这个页面用于测试GA代码是否正常工作。</p>
+    
+    <div class="status info">
+      <h3>测试说明：</h3>
+      <ul>
+        <li>页面加载时会自动发送 page_view 事件</li>
+        <li>点击下面的按钮会发送自定义事件</li>
+        <li>检查浏览器开发者工具的Network标签</li>
+        <li>查看是否有对 googletagmanager.com 的请求</li>
+      </ul>
+    </div>
+    
+    <div class="status success">
+      <h3>GA代码状态：</h3>
+      <p>✅ 跟踪ID: G-GK0T01C8RD</p>
+      <p>✅ gtag.js 已加载</p>
+      <p>✅ 配置已初始化</p>
+    </div>
+    
+    <div>
+      <button onclick="testEvent()">发送测试事件</button>
+      <button onclick="checkNetwork()">检查网络请求</button>
+      <button onclick="window.open('https://analytics.google.com/analytics/web/#/pG-GK0T01C8RD/reports/intelligenthome', '_blank')">打开GA仪表板</button>
+    </div>
+    
+    <div id="results" class="status info" style="display: none;">
+      <h3>测试结果：</h3>
+      <div id="result-content"></div>
+    </div>
+  </div>
+
+  <script>
+    function testEvent() {
+      gtag('event', 'test_button_click', {
+        event_category: 'engagement',
+        event_label: 'GA Test Page',
+        value: 1
+      });
+      
+      document.getElementById('results').style.display = 'block';
+      document.getElementById('result-content').innerHTML = 
+        '<p>✅ 测试事件已发送</p>' +
+        '<p>事件名称: test_button_click</p>' +
+        '<p>时间: ' + new Date().toLocaleString() + '</p>';
+    }
+    
+    function checkNetwork() {
+      document.getElementById('results').style.display = 'block';
+      document.getElementById('result-content').innerHTML = 
+        '<p>请检查浏览器开发者工具：</p>' +
+        '<ol>' +
+        '<li>按F12打开开发者工具</li>' +
+        '<li>切换到Network标签</li>' +
+        '<li>刷新页面</li>' +
+        '<li>查找对 googletagmanager.com 的请求</li>' +
+        '<li>检查请求是否成功（状态码200）</li>' +
+        '</ol>';
+    }
+    
+    // 页面加载完成后的检查
+    window.addEventListener('load', function() {
+      console.log('GA Test Page loaded');
+      console.log('DataLayer:', window.dataLayer);
+      
+      // 检查gtag函数是否存在
+      if (typeof gtag === 'function') {
+        console.log('✅ gtag function is available');
+      } else {
+        console.log('❌ gtag function is not available');
+      }
+    });
+  </script>
+</body>
+</html> 

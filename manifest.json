@@ -102,7 +102,7 @@
   "handle_links": "preferred",
   "protocol_handlers": [
     {
-      "protocol": "web+indextts2",
+      "protocol": "web+indextts2app",
       "url": "/?protocol=%s"
     }
   ],
