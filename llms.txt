@@ -4,25 +4,25 @@
 
 IndexTTS2 combines advanced AI techniques with innovative architecture to deliver natural-sounding speech synthesis. The system is designed for developers, researchers, and businesses seeking cutting-edge TTS capabilities with minimal setup requirements.
 
-## 核心内容
-- [技术概览](https://indextts2.online/technology.html): IndexTTS2的技术架构、创新特性和核心算法
-- [性能表现](https://indextts2.online/performance.html): 详细的性能基准测试、质量评估和对比分析
-- [应用场景](https://indextts2.online/applications.html): 实际应用案例、集成指南和最佳实践
+## Core Content
+- [Technology Overview](https://indextts2.online/technology.html): IndexTTS2's technical architecture, innovative features, and core algorithms
+- [Performance Metrics](https://indextts2.online/performance.html): Detailed performance benchmarks, quality assessments, and comparative analysis
+- [Application Scenarios](https://indextts2.online/applications.html): Real-world use cases, integration guides, and best practices
 
-## 常用资源
-- [常见问题](https://indextts2.online/faq.html): 技术问题解答、使用指南和故障排除
-- [联系我们](https://indextts2.online/contact.html): 技术支持、合作咨询和反馈渠道
-- [社区讨论](https://indextts2.online/community.html): 开发者社区、技术交流和项目更新
+## Common Resources
+- [FAQ](https://indextts2.online/faq.html): Technical Q&A, usage guides, and troubleshooting
+- [Contact Us](https://indextts2.online/contact.html): Technical support, partnership inquiries, and feedback channels
+- [Community Discussion](https://indextts2.online/community.html): Developer community, technical discussions, and project updates
 
-## 项目信息
-- [关于我们](https://indextts2.online/about.html): 项目背景、团队介绍和愿景使命
-- [最新动态](https://indextts2.online/news.html): 项目进展、版本更新和重要公告
-- [博客文章](https://indextts2.online/blog.html): 技术深度文章、研究分享和行业洞察
+## Project Information
+- [About Us](https://indextts2.online/about.html): Project background, team introduction, and vision mission
+- [Latest News](https://indextts2.online/news.html): Project progress, version updates, and important announcements
+- [Blog Articles](https://indextts2.online/blog.html): In-depth technical articles, research sharing, and industry insights
 
-## 法律文档
-- [隐私政策](https://indextts2.online/privacy.html): 数据收集、使用和保护政策
-- [服务条款](https://indextts2.online/terms.html): 使用条款、免责声明和知识产权
+## Legal Documents
+- [Privacy Policy](https://indextts2.online/privacy.html): Data collection, usage, and protection policies
+- [Terms of Service](https://indextts2.online/terms.html): Terms of use, disclaimers, and intellectual property
 
-## 可选
-- [GitHub仓库](https://github.com/index-tts/index-tts): 开源代码、文档和贡献指南
-- [研究论文](https://arxiv.org/abs/2401.00000): 技术论文和学术研究 
+## Optional
+- [GitHub Repository](https://github.com/index-tts/index-tts): Open source code, documentation, and contribution guidelines
+- [Research Papers](https://arxiv.org/abs/2401.00000): Technical papers and academic research 

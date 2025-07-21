@@ -1,135 +1,135 @@
-# IndexTTS2 - 革命性零样本文本转语音系统
+# IndexTTS2 - Revolutionary Zero-Shot Text-to-Speech System
 
-> IndexTTS2是一个革命性的零样本文本转语音系统，能够在不需要语音特定训练数据的情况下实现高质量语音合成。它代表了TTS技术的重大突破，在多种语言和语音风格方面都具有卓越性能。
+> IndexTTS2 is a revolutionary zero-shot text-to-speech system that enables high-quality voice synthesis without requiring voice-specific training data. It represents a breakthrough in TTS technology with superior performance across multiple languages and voice styles.
 
-IndexTTS2结合了先进的AI技术和创新架构，提供自然流畅的语音合成。该系统专为寻求尖端TTS功能且设置要求最低的开发者、研究人员和企业而设计。通过零样本学习技术，IndexTTS2能够立即适应新的语音风格，无需额外的训练过程。
+IndexTTS2 combines advanced AI techniques with innovative architecture to deliver natural-sounding speech synthesis. The system is designed for developers, researchers, and businesses seeking cutting-edge TTS capabilities with minimal setup requirements. Through zero-shot learning technology, IndexTTS2 can immediately adapt to new voice styles without additional training processes.
 
-## 技术架构
+## Technical Architecture
 
-### 核心创新
-IndexTTS2采用创新的索引机制，通过预训练的语音编码器将目标语音转换为紧凑的索引表示。这种设计使得系统能够：
-- 实现真正的零样本语音克隆
-- 支持多语言语音合成
-- 保持高质量的语音自然度
-- 提供快速的推理速度
+### Core Innovations
+IndexTTS2 employs an innovative indexing mechanism that converts target speech into compact index representations through pre-trained speech encoders. This design enables the system to:
+- Achieve true zero-shot voice cloning
+- Support multilingual speech synthesis
+- Maintain high-quality speech naturalness
+- Provide fast inference speeds
 
-### 技术特点
-- **零样本学习**: 无需目标语音的训练数据
-- **多语言支持**: 支持中文、英文等多种语言
-- **高质量输出**: 接近人类自然语音的质量
-- **快速推理**: 优化的架构确保实时性能
-- **易于集成**: 提供简单的API接口
+### Technical Features
+- **Zero-Shot Learning**: No target voice training data required
+- **Multilingual Support**: Supports English, Chinese, and multiple other languages
+- **High-Quality Output**: Quality approaching human natural speech
+- **Fast Inference**: Optimized architecture ensures real-time performance
+- **Easy Integration**: Provides simple API interfaces
 
-## 性能表现
+## Performance Metrics
 
-### 基准测试结果
-IndexTTS2在多个标准数据集上进行了全面评估：
-- **MOS评分**: 4.2/5.0 (平均意见评分)
-- **相似度评分**: 0.85+ (语音相似度)
-- **自然度评分**: 4.1/5.0 (语音自然度)
-- **推理速度**: <100ms (实时性能)
+### Benchmark Results
+IndexTTS2 has been comprehensively evaluated on multiple standard datasets:
+- **MOS Score**: 4.2/5.0 (Mean Opinion Score)
+- **Similarity Score**: 0.85+ (Voice Similarity)
+- **Naturalness Score**: 4.1/5.0 (Speech Naturalness)
+- **Inference Speed**: <100ms (Real-time Performance)
 
-### 对比分析
-与现有TTS系统相比，IndexTTS2在以下方面表现优异：
-- 零样本能力：无需目标语音训练
-- 多语言适应性：跨语言语音克隆
-- 计算效率：更快的推理速度
-- 部署简便：更少的资源需求
+### Comparative Analysis
+Compared to existing TTS systems, IndexTTS2 excels in the following areas:
+- Zero-shot capability: No target voice training required
+- Multilingual adaptability: Cross-language voice cloning
+- Computational efficiency: Faster inference speeds
+- Deployment simplicity: Fewer resource requirements
 
-## 应用场景
+## Application Scenarios
 
-### 主要应用领域
-1. **内容创作**: 播客、有声书、视频配音
-2. **辅助技术**: 语音辅助、无障碍访问
-3. **游戏开发**: 角色语音、动态对话
-4. **教育培训**: 多语言学习、个性化教学
-5. **客户服务**: 智能客服、语音交互
+### Primary Application Areas
+1. **Content Creation**: Podcasts, audiobooks, video dubbing
+2. **Assistive Technology**: Voice assistance, accessibility
+3. **Game Development**: Character voices, dynamic dialogue
+4. **Education & Training**: Multilingual learning, personalized teaching
+5. **Customer Service**: Intelligent customer service, voice interaction
 
-### 集成指南
-IndexTTS2提供多种集成方式：
-- **Python SDK**: 完整的Python接口
-- **REST API**: 基于HTTP的API服务
-- **Docker容器**: 容器化部署方案
-- **云服务集成**: 主流云平台支持
+### Integration Guide
+IndexTTS2 provides multiple integration methods:
+- **Python SDK**: Complete Python interface
+- **REST API**: HTTP-based API service
+- **Docker Container**: Containerized deployment solution
+- **Cloud Service Integration**: Mainstream cloud platform support
 
-## 开发者资源
+## Developer Resources
 
-### 快速开始
-1. 安装IndexTTS2 SDK
-2. 配置API密钥
-3. 选择目标语音
-4. 开始语音合成
+### Quick Start
+1. Install IndexTTS2 SDK
+2. Configure API key
+3. Select target voice
+4. Begin speech synthesis
 
-### 代码示例
+### Code Example
 ```python
 from indextts2 import IndexTTS2
 
-# 初始化系统
+# Initialize system
 tts = IndexTTS2()
 
-# 零样本语音克隆
+# Zero-shot voice cloning
 voice = tts.clone_voice("target_audio.wav")
 
-# 文本转语音
+# Text-to-speech
 audio = tts.synthesize("Hello, this is IndexTTS2!", voice)
 ```
 
-## 社区支持
+## Community Support
 
-### 技术支持
-- **GitHub Issues**: 技术问题报告和讨论
-- **文档中心**: 详细的API文档和教程
-- **示例代码**: 丰富的代码示例和最佳实践
-- **性能优化**: 性能调优指南和建议
+### Technical Support
+- **GitHub Issues**: Technical problem reporting and discussion
+- **Documentation Center**: Detailed API documentation and tutorials
+- **Sample Code**: Rich code examples and best practices
+- **Performance Optimization**: Performance tuning guides and recommendations
 
-### 社区贡献
-IndexTTS2欢迎社区贡献：
-- 代码贡献：功能开发、bug修复
-- 文档改进：教程编写、示例更新
-- 测试反馈：性能测试、质量评估
-- 应用分享：使用案例、成功故事
+### Community Contributions
+IndexTTS2 welcomes community contributions:
+- Code contributions: Feature development, bug fixes
+- Documentation improvements: Tutorial writing, example updates
+- Testing feedback: Performance testing, quality assessment
+- Application sharing: Use cases, success stories
 
-## 项目路线图
+## Project Roadmap
 
-### 近期计划
-- 支持更多语言和方言
-- 改进语音质量和自然度
-- 优化推理速度和资源使用
-- 增强API功能和易用性
+### Near-term Plans
+- Support for more languages and dialects
+- Improved speech quality and naturalness
+- Optimized inference speed and resource usage
+- Enhanced API functionality and ease of use
 
-### 长期愿景
-- 实现完全实时的语音合成
-- 支持情感语音和风格控制
-- 开发移动端和边缘设备版本
-- 建立开放的语音模型生态系统
+### Long-term Vision
+- Achieve fully real-time speech synthesis
+- Support emotional speech and style control
+- Develop mobile and edge device versions
+- Establish open voice model ecosystem
 
-## 法律和合规
+## Legal and Compliance
 
-### 隐私保护
-IndexTTS2严格遵守数据保护法规：
-- 不存储用户语音数据
-- 支持本地化部署
-- 提供数据加密传输
-- 遵循GDPR和CCPA要求
+### Privacy Protection
+IndexTTS2 strictly adheres to data protection regulations:
+- Does not store user voice data
+- Supports localized deployment
+- Provides encrypted data transmission
+- Complies with GDPR and CCPA requirements
 
-### 使用条款
-- 禁止恶意使用和滥用
-- 尊重知识产权和版权
-- 遵守相关法律法规
-- 支持商业和非商业用途
+### Terms of Use
+- Prohibits malicious use and abuse
+- Respects intellectual property and copyright
+- Complies with relevant laws and regulations
+- Supports both commercial and non-commercial use
 
-## 联系信息
+## Contact Information
 
-### 技术支持
-- **邮箱**: contact@indextts2.online
+### Technical Support
+- **Email**: contact@indextts2.online
 - **GitHub**: https://github.com/index-tts/index-tts
-- **文档**: https://indextts2.online/docs
+- **Documentation**: https://indextts2.online/docs
 
-### 商业合作
-- **企业咨询**: enterprise@indextts2.online
-- **合作伙伴**: partnership@indextts2.online
-- **媒体联系**: press@indextts2.online
+### Business Cooperation
+- **Enterprise Consulting**: enterprise@indextts2.online
+- **Partnership**: partnership@indextts2.online
+- **Media Contact**: press@indextts2.online
 
 ---
 
-*IndexTTS2致力于推动语音合成技术的发展，为全球用户提供高质量的文本转语音解决方案。* 
+*IndexTTS2 is committed to advancing speech synthesis technology and providing high-quality text-to-speech solutions for users worldwide.* 
