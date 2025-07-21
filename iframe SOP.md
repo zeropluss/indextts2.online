@@ -333,15 +333,15 @@ JavaScript Implementation - Sample JavaScript implementation
 vite-plugin-llms - Vite plugin that serves markdown files alongside your routes following the llms.txt specification
 Next steps
 The llms.txt specification is open for community input. A GitHub repository hosts this informal overview, allowing for version control and public discussion. A community discord channel is available for sharing implementation experiences and discussing best practices.
-还要ga:<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BZQ4R912BS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+还要ga:  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GK0T01C8RD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
 
-  gtag('config', 'G-BZQ4R912BS');
-</script>
+    gtag('config', 'G-GK0T01C8RD');
+  </script>
 还要Plausible：<script defer data-domain="whisperfromthestar.org" src="https://click.pageview.click/js/script.js"></script>
 
 ## 美化站点
