@@ -342,7 +342,7 @@ The llms.txt specification is open for community input. A GitHub repository host
 
     gtag('config', 'G-GK0T01C8RD');
   </script>
-还要Plausible：<script defer data-domain="whisperfromthestar.org" src="https://click.pageview.click/js/script.js"></script>
+还要Plausible：<script defer data-domain="indextts2.online" src="https://click.pageview.click/js/script.js"></script>
 
 ## 美化站点
 
