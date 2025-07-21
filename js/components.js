@@ -1,506 +1,750 @@
 /**
- * 组件JavaScript文件
- * 包含可复用的UI组件
+ * IndexTTS2 - Components JavaScript
+ * Interactive components and visualizations
  */
 
-// 组件命名空间
-const Components = {
-    // 模态框组件
-    Modal: {
-        open: function(modalId) {
-            const modal = document.getElementById(modalId);
-            if (modal) {
-                modal.style.display = 'flex';
-                modal.setAttribute('aria-hidden', 'false');
-                document.body.style.overflow = 'hidden';
-                
-                // 焦点管理
-                const firstFocusable = modal.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-                if (firstFocusable) {
-                    firstFocusable.focus();
-                }
-                
-                // ESC键关闭
-                modal.addEventListener('keydown', Components.Modal.handleKeydown);
+// ===== Chart Components =====
+const Charts = {
+  /**
+   * Initialize performance charts
+   */
+  initPerformanceCharts() {
+    this.initWERChart();
+    this.initSimilarityChart();
+    this.initEmotionChart();
+    this.initRadarChart();
+  },
+
+  /**
+   * Initialize Word Error Rate chart
+   */
+  initWERChart() {
+    const canvas = document.getElementById('werChart');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['IndexTTS2', 'MaskGCT', 'F5-TTS', 'XTTS', 'CosyVoice2'],
+        datasets: [{
+          label: 'Word Error Rate (%)',
+          data: [1.2, 2.8, 3.1, 2.5, 2.9],
+          backgroundColor: [
+            'rgba(37, 99, 235, 0.8)',
+            'rgba(156, 163, 175, 0.6)',
+            'rgba(156, 163, 175, 0.6)',
+            'rgba(156, 163, 175, 0.6)',
+            'rgba(156, 163, 175, 0.6)'
+          ],
+          borderColor: [
+            'rgba(37, 99, 235, 1)',
+            'rgba(156, 163, 175, 1)',
+            'rgba(156, 163, 175, 1)',
+            'rgba(156, 163, 175, 1)',
+            'rgba(156, 163, 175, 1)'
+          ],
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: false
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return `WER: ${context.parsed.y}%`;
+              }
             }
+          }
         },
-
-        close: function(modalId) {
-            const modal = document.getElementById(modalId);
-            if (modal) {
-                modal.style.display = 'none';
-                modal.setAttribute('aria-hidden', 'true');
-                document.body.style.overflow = '';
-                
-                // 移除事件监听
-                modal.removeEventListener('keydown', Components.Modal.handleKeydown);
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 4,
+            ticks: {
+              callback: function(value) {
+                return value + '%';
+              }
             }
-        },
+          }
+        }
+      }
+    });
+  },
 
-        handleKeydown: function(e) {
-            if (e.key === 'Escape') {
-                const modal = e.currentTarget;
-                Components.Modal.close(modal.id);
+  /**
+   * Initialize Speaker Similarity chart
+   */
+  initSimilarityChart() {
+    const canvas = document.getElementById('similarityChart');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['IndexTTS2', 'MaskGCT', 'F5-TTS', 'CosyVoice2', 'XTTS'],
+        datasets: [{
+          label: 'Speaker Similarity (5.0 scale)',
+          data: [4.5, 3.8, 3.9, 4.1, 4.1],
+          backgroundColor: [
+            'rgba(124, 58, 237, 0.8)',
+            'rgba(156, 163, 175, 0.6)',
+            'rgba(156, 163, 175, 0.6)',
+            'rgba(156, 163, 175, 0.6)',
+            'rgba(156, 163, 175, 0.6)'
+          ],
+          borderColor: [
+            'rgba(124, 58, 237, 1)',
+            'rgba(156, 163, 175, 1)',
+            'rgba(156, 163, 175, 1)',
+            'rgba(156, 163, 175, 1)',
+            'rgba(156, 163, 175, 1)'
+          ],
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: false
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return `Similarity: ${context.parsed.y}/5.0`;
+              }
             }
+          }
         },
-
-        init: function() {
-            // 初始化所有模态框
-            const modals = document.querySelectorAll('.modal');
-            modals.forEach(modal => {
-                // 点击背景关闭
-                modal.addEventListener('click', function(e) {
-                    if (e.target === modal) {
-                        Components.Modal.close(modal.id);
-                    }
-                });
-
-                // 关闭按钮
-                const closeButtons = modal.querySelectorAll('.modal-close');
-                closeButtons.forEach(button => {
-                    button.addEventListener('click', function() {
-                        Components.Modal.close(modal.id);
-                    });
-                });
-            });
-
-            // 打开模态框的触发器
-            const triggers = document.querySelectorAll('[data-modal-target]');
-            triggers.forEach(trigger => {
-                trigger.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const targetId = this.getAttribute('data-modal-target');
-                    Components.Modal.open(targetId);
-                });
-            });
-        }
-    },
-
-    // 标签页组件
-    Tabs: {
-        init: function() {
-            const tabContainers = document.querySelectorAll('.tabs');
-            
-            tabContainers.forEach(container => {
-                const tabs = container.querySelectorAll('.tab-button');
-                const panels = container.querySelectorAll('.tab-panel');
-                
-                tabs.forEach((tab, index) => {
-                    tab.addEventListener('click', function() {
-                        // 移除所有活动状态
-                        tabs.forEach(t => {
-                            t.classList.remove('active');
-                            t.setAttribute('aria-selected', 'false');
-                        });
-                        panels.forEach(p => {
-                            p.classList.remove('active');
-                            p.setAttribute('aria-hidden', 'true');
-                        });
-                        
-                        // 激活当前标签
-                        tab.classList.add('active');
-                        tab.setAttribute('aria-selected', 'true');
-                        panels[index].classList.add('active');
-                        panels[index].setAttribute('aria-hidden', 'false');
-                    });
-                    
-                    // 键盘导航
-                    tab.addEventListener('keydown', function(e) {
-                        let newIndex = index;
-                        
-                        if (e.key === 'ArrowLeft') {
-                            newIndex = index > 0 ? index - 1 : tabs.length - 1;
-                        } else if (e.key === 'ArrowRight') {
-                            newIndex = index < tabs.length - 1 ? index + 1 : 0;
-                        }
-                        
-                        if (newIndex !== index) {
-                            tabs[newIndex].focus();
-                            tabs[newIndex].click();
-                        }
-                    });
-                });
-            });
-        }
-    },
-
-    // 手风琴组件
-    Accordion: {
-        init: function() {
-            const accordions = document.querySelectorAll('.accordion');
-            
-            accordions.forEach(accordion => {
-                const items = accordion.querySelectorAll('.accordion-item');
-                
-                items.forEach(item => {
-                    const header = item.querySelector('.accordion-header');
-                    const content = item.querySelector('.accordion-content');
-                    
-                    header.addEventListener('click', function() {
-                        const isActive = item.classList.contains('active');
-                        
-                        // 关闭其他项目（如果需要）
-                        if (!accordion.classList.contains('allow-multiple')) {
-                            items.forEach(otherItem => {
-                                if (otherItem !== item) {
-                                    otherItem.classList.remove('active');
-                                    const otherContent = otherItem.querySelector('.accordion-content');
-                                    otherContent.style.maxHeight = null;
-                                    otherItem.querySelector('.accordion-header').setAttribute('aria-expanded', 'false');
-                                }
-                            });
-                        }
-                        
-                        // 切换当前项目
-                        if (isActive) {
-                            item.classList.remove('active');
-                            content.style.maxHeight = null;
-                            header.setAttribute('aria-expanded', 'false');
-                        } else {
-                            item.classList.add('active');
-                            content.style.maxHeight = content.scrollHeight + 'px';
-                            header.setAttribute('aria-expanded', 'true');
-                        }
-                    });
-                });
-            });
-        }
-    },
-
-    // 工具提示组件
-    Tooltip: {
-        init: function() {
-            const tooltipTriggers = document.querySelectorAll('[data-tooltip]');
-            
-            tooltipTriggers.forEach(trigger => {
-                let tooltip = null;
-                
-                trigger.addEventListener('mouseenter', function() {
-                    const text = this.getAttribute('data-tooltip');
-                    const position = this.getAttribute('data-tooltip-position') || 'top';
-                    
-                    tooltip = Components.Tooltip.create(text, position);
-                    document.body.appendChild(tooltip);
-                    
-                    Components.Tooltip.position(tooltip, trigger, position);
-                });
-                
-                trigger.addEventListener('mouseleave', function() {
-                    if (tooltip) {
-                        tooltip.remove();
-                        tooltip = null;
-                    }
-                });
-                
-                // 键盘支持
-                trigger.addEventListener('focus', function() {
-                    trigger.dispatchEvent(new Event('mouseenter'));
-                });
-                
-                trigger.addEventListener('blur', function() {
-                    trigger.dispatchEvent(new Event('mouseleave'));
-                });
-            });
-        },
-
-        create: function(text, position) {
-            const tooltip = document.createElement('div');
-            tooltip.className = `tooltip tooltip-${position}`;
-            tooltip.textContent = text;
-            
-            Object.assign(tooltip.style, {
-                position: 'absolute',
-                backgroundColor: 'var(--gray-900)',
-                color: 'white',
-                padding: 'var(--spacing-2) var(--spacing-3)',
-                borderRadius: 'var(--radius-md)',
-                fontSize: 'var(--text-sm)',
-                zIndex: '1000',
-                whiteSpace: 'nowrap',
-                opacity: '0',
-                transition: 'opacity var(--transition-fast)'
-            });
-            
-            // 添加箭头
-            const arrow = document.createElement('div');
-            arrow.className = 'tooltip-arrow';
-            Object.assign(arrow.style, {
-                position: 'absolute',
-                width: '0',
-                height: '0',
-                borderStyle: 'solid'
-            });
-            
-            tooltip.appendChild(arrow);
-            
-            // 延迟显示
-            setTimeout(() => {
-                tooltip.style.opacity = '1';
-            }, 10);
-            
-            return tooltip;
-        },
-
-        position: function(tooltip, trigger, position) {
-            const triggerRect = trigger.getBoundingClientRect();
-            const tooltipRect = tooltip.getBoundingClientRect();
-            const arrow = tooltip.querySelector('.tooltip-arrow');
-            
-            let top, left;
-            
-            switch (position) {
-                case 'top':
-                    top = triggerRect.top - tooltipRect.height - 8;
-                    left = triggerRect.left + (triggerRect.width - tooltipRect.width) / 2;
-                    arrow.style.top = '100%';
-                    arrow.style.left = '50%';
-                    arrow.style.marginLeft = '-5px';
-                    arrow.style.borderWidth = '5px 5px 0 5px';
-                    arrow.style.borderColor = 'var(--gray-900) transparent transparent transparent';
-                    break;
-                case 'bottom':
-                    top = triggerRect.bottom + 8;
-                    left = triggerRect.left + (triggerRect.width - tooltipRect.width) / 2;
-                    arrow.style.bottom = '100%';
-                    arrow.style.left = '50%';
-                    arrow.style.marginLeft = '-5px';
-                    arrow.style.borderWidth = '0 5px 5px 5px';
-                    arrow.style.borderColor = 'transparent transparent var(--gray-900) transparent';
-                    break;
-                case 'left':
-                    top = triggerRect.top + (triggerRect.height - tooltipRect.height) / 2;
-                    left = triggerRect.left - tooltipRect.width - 8;
-                    arrow.style.top = '50%';
-                    arrow.style.left = '100%';
-                    arrow.style.marginTop = '-5px';
-                    arrow.style.borderWidth = '5px 0 5px 5px';
-                    arrow.style.borderColor = 'transparent transparent transparent var(--gray-900)';
-                    break;
-                case 'right':
-                    top = triggerRect.top + (triggerRect.height - tooltipRect.height) / 2;
-                    left = triggerRect.right + 8;
-                    arrow.style.top = '50%';
-                    arrow.style.right = '100%';
-                    arrow.style.marginTop = '-5px';
-                    arrow.style.borderWidth = '5px 5px 5px 0';
-                    arrow.style.borderColor = 'transparent var(--gray-900) transparent transparent';
-                    break;
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 5,
+            ticks: {
+              callback: function(value) {
+                return value + '/5.0';
+              }
             }
-            
-            tooltip.style.top = top + window.pageYOffset + 'px';
-            tooltip.style.left = left + window.pageXOffset + 'px';
+          }
         }
-    },
+      }
+    });
+  },
 
-    // 下拉菜单组件
-    Dropdown: {
-        init: function() {
-            const dropdowns = document.querySelectorAll('.dropdown');
-            
-            dropdowns.forEach(dropdown => {
-                const trigger = dropdown.querySelector('.dropdown-trigger');
-                const menu = dropdown.querySelector('.dropdown-menu');
-                
-                trigger.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    
-                    // 关闭其他下拉菜单
-                    Components.Dropdown.closeAll();
-                    
-                    // 切换当前下拉菜单
-                    const isOpen = dropdown.classList.contains('active');
-                    if (isOpen) {
-                        Components.Dropdown.close(dropdown);
-                    } else {
-                        Components.Dropdown.open(dropdown);
-                    }
-                });
-                
-                // 键盘导航
-                trigger.addEventListener('keydown', function(e) {
-                    if (e.key === 'ArrowDown') {
-                        e.preventDefault();
-                        Components.Dropdown.open(dropdown);
-                        const firstItem = menu.querySelector('a, button');
-                        if (firstItem) firstItem.focus();
-                    }
-                });
-                
-                // 菜单项键盘导航
-                const menuItems = menu.querySelectorAll('a, button');
-                menuItems.forEach((item, index) => {
-                    item.addEventListener('keydown', function(e) {
-                        if (e.key === 'ArrowDown') {
-                            e.preventDefault();
-                            const nextItem = menuItems[index + 1] || menuItems[0];
-                            nextItem.focus();
-                        } else if (e.key === 'ArrowUp') {
-                            e.preventDefault();
-                            const prevItem = menuItems[index - 1] || menuItems[menuItems.length - 1];
-                            prevItem.focus();
-                        } else if (e.key === 'Escape') {
-                            Components.Dropdown.close(dropdown);
-                            trigger.focus();
-                        }
-                    });
-                });
-            });
-            
-            // 点击外部关闭
-            document.addEventListener('click', function() {
-                Components.Dropdown.closeAll();
-            });
+  /**
+   * Initialize Emotional Fidelity chart
+   */
+  initEmotionChart() {
+    const canvas = document.getElementById('emotionChart');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['IndexTTS2', 'XTTS', 'MaskGCT', 'F5-TTS', 'CosyVoice2'],
+        datasets: [{
+          label: 'Emotional Fidelity (5.0 scale)',
+          data: [4.3, 3.5, 3.2, 3.0, 3.3],
+          backgroundColor: [
+            'rgba(245, 158, 11, 0.8)',
+            'rgba(156, 163, 175, 0.6)',
+            'rgba(156, 163, 175, 0.6)',
+            'rgba(156, 163, 175, 0.6)',
+            'rgba(156, 163, 175, 0.6)'
+          ],
+          borderColor: [
+            'rgba(245, 158, 11, 1)',
+            'rgba(156, 163, 175, 1)',
+            'rgba(156, 163, 175, 1)',
+            'rgba(156, 163, 175, 1)',
+            'rgba(156, 163, 175, 1)'
+          ],
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: false
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return `Fidelity: ${context.parsed.y}/5.0`;
+              }
+            }
+          }
         },
-
-        open: function(dropdown) {
-            dropdown.classList.add('active');
-            const trigger = dropdown.querySelector('.dropdown-trigger');
-            trigger.setAttribute('aria-expanded', 'true');
-        },
-
-        close: function(dropdown) {
-            dropdown.classList.remove('active');
-            const trigger = dropdown.querySelector('.dropdown-trigger');
-            trigger.setAttribute('aria-expanded', 'false');
-        },
-
-        closeAll: function() {
-            const activeDropdowns = document.querySelectorAll('.dropdown.active');
-            activeDropdowns.forEach(dropdown => {
-                Components.Dropdown.close(dropdown);
-            });
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 5,
+            ticks: {
+              callback: function(value) {
+                return value + '/5.0';
+              }
+            }
+          }
         }
-    },
+      }
+    });
+  },
 
-    // 轮播图组件
-    Carousel: {
-        init: function() {
-            const carousels = document.querySelectorAll('.carousel');
-            
-            carousels.forEach(carousel => {
-                const slides = carousel.querySelectorAll('.carousel-slide');
-                const prevBtn = carousel.querySelector('.carousel-prev');
-                const nextBtn = carousel.querySelector('.carousel-next');
-                const indicators = carousel.querySelectorAll('.carousel-indicator');
-                
-                let currentSlide = 0;
-                let autoplayInterval = null;
-                
-                // 显示指定幻灯片
-                function showSlide(index) {
-                    slides.forEach((slide, i) => {
-                        slide.classList.toggle('active', i === index);
-                    });
-                    
-                    indicators.forEach((indicator, i) => {
-                        indicator.classList.toggle('active', i === index);
-                    });
-                    
-                    currentSlide = index;
-                }
-                
-                // 下一张
-                function nextSlide() {
-                    const next = (currentSlide + 1) % slides.length;
-                    showSlide(next);
-                }
-                
-                // 上一张
-                function prevSlide() {
-                    const prev = (currentSlide - 1 + slides.length) % slides.length;
-                    showSlide(prev);
-                }
-                
-                // 事件监听
-                if (nextBtn) {
-                    nextBtn.addEventListener('click', nextSlide);
-                }
-                
-                if (prevBtn) {
-                    prevBtn.addEventListener('click', prevSlide);
-                }
-                
-                indicators.forEach((indicator, index) => {
-                    indicator.addEventListener('click', () => showSlide(index));
-                });
-                
-                // 自动播放
-                const autoplay = carousel.getAttribute('data-autoplay');
-                if (autoplay) {
-                    const interval = parseInt(autoplay) || 5000;
-                    
-                    function startAutoplay() {
-                        autoplayInterval = setInterval(nextSlide, interval);
-                    }
-                    
-                    function stopAutoplay() {
-                        if (autoplayInterval) {
-                            clearInterval(autoplayInterval);
-                            autoplayInterval = null;
-                        }
-                    }
-                    
-                    startAutoplay();
-                    
-                    // 鼠标悬停时暂停
-                    carousel.addEventListener('mouseenter', stopAutoplay);
-                    carousel.addEventListener('mouseleave', startAutoplay);
-                }
-                
-                // 键盘导航
-                carousel.addEventListener('keydown', function(e) {
-                    if (e.key === 'ArrowLeft') {
-                        prevSlide();
-                    } else if (e.key === 'ArrowRight') {
-                        nextSlide();
-                    }
-                });
-                
-                // 触摸支持
-                let touchStartX = 0;
-                let touchEndX = 0;
-                
-                carousel.addEventListener('touchstart', function(e) {
-                    touchStartX = e.changedTouches[0].screenX;
-                });
-                
-                carousel.addEventListener('touchend', function(e) {
-                    touchEndX = e.changedTouches[0].screenX;
-                    
-                    const diff = touchStartX - touchEndX;
-                    if (Math.abs(diff) > 50) {
-                        if (diff > 0) {
-                            nextSlide();
-                        } else {
-                            prevSlide();
-                        }
-                    }
-                });
-                
-                // 初始化第一张幻灯片
-                showSlide(0);
-            });
+  /**
+   * Initialize Radar chart for overall performance
+   */
+  initRadarChart() {
+    const canvas = document.getElementById('radarChart');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    new Chart(ctx, {
+      type: 'radar',
+      data: {
+        labels: ['WER (Lower)', 'Speaker Similarity', 'Emotional Fidelity', 'Duration Control', 'Processing Speed'],
+        datasets: [{
+          label: 'IndexTTS2',
+          data: [95, 90, 86, 100, 85],
+          backgroundColor: 'rgba(37, 99, 235, 0.2)',
+          borderColor: 'rgba(37, 99, 235, 1)',
+          borderWidth: 2,
+          pointBackgroundColor: 'rgba(37, 99, 235, 1)',
+          pointBorderColor: '#fff',
+          pointHoverBackgroundColor: '#fff',
+          pointHoverBorderColor: 'rgba(37, 99, 235, 1)'
+        }, {
+          label: 'Competitors (Avg)',
+          data: [70, 75, 65, 40, 70],
+          backgroundColor: 'rgba(156, 163, 175, 0.2)',
+          borderColor: 'rgba(156, 163, 175, 1)',
+          borderWidth: 2,
+          pointBackgroundColor: 'rgba(156, 163, 175, 1)',
+          pointBorderColor: '#fff',
+          pointHoverBackgroundColor: '#fff',
+          pointHoverBorderColor: 'rgba(156, 163, 175, 1)'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom'
+          },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return `${context.dataset.label}: ${context.parsed.r}%`;
+              }
+            }
+          }
+        },
+        scales: {
+          r: {
+            beginAtZero: true,
+            max: 100,
+            ticks: {
+              callback: function(value) {
+                return value + '%';
+              }
+            }
+          }
         }
-    },
-
-    // 初始化所有组件
-    init: function() {
-        this.Modal.init();
-        this.Tabs.init();
-        this.Accordion.init();
-        this.Tooltip.init();
-        this.Dropdown.init();
-        this.Carousel.init();
-        
-        console.log('所有组件已初始化');
-    }
+      }
+    });
+  }
 };
 
-// DOM加载完成后初始化组件
-document.addEventListener('DOMContentLoaded', function() {
-    Components.init();
+// ===== Animation Components =====
+const Animations = {
+  /**
+   * Initialize scroll-triggered animations
+   */
+  initScrollAnimations() {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      });
+
+      // Observe elements with animation classes
+      document.querySelectorAll('.fade-in, .slide-up, .scale-in').forEach(el => {
+        observer.observe(el);
+      });
+    }
+  },
+
+  /**
+   * Initialize counter animations
+   */
+  initCounterAnimations() {
+    const counters = document.querySelectorAll('.counter');
+    
+    counters.forEach(counter => {
+      const target = parseInt(counter.dataset.target);
+      const duration = parseInt(counter.dataset.duration) || 2000;
+      const increment = target / (duration / 16); // 60fps
+      let current = 0;
+
+      const updateCounter = () => {
+        current += increment;
+        if (current < target) {
+          counter.textContent = Math.floor(current);
+          requestAnimationFrame(updateCounter);
+        } else {
+          counter.textContent = target;
+        }
+      };
+
+      // Start animation when element comes into view
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            updateCounter();
+            observer.unobserve(entry.target);
+          }
+        });
+      });
+
+      observer.observe(counter);
+    });
+  },
+
+  /**
+   * Initialize progress bar animations
+   */
+  initProgressAnimations() {
+    const progressBars = document.querySelectorAll('.progress-bar');
+    
+    progressBars.forEach(bar => {
+      const progress = bar.dataset.progress;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            bar.style.width = progress + '%';
+            observer.unobserve(entry.target);
+          }
+        });
+      });
+
+      observer.observe(bar);
+    });
+  }
+};
+
+// ===== Interactive Components =====
+const Interactive = {
+  /**
+   * Initialize tooltips
+   */
+  initTooltips() {
+    const tooltipElements = document.querySelectorAll('[data-tooltip]');
+    
+    tooltipElements.forEach(element => {
+      const tooltip = document.createElement('div');
+      tooltip.className = 'tooltip';
+      tooltip.textContent = element.dataset.tooltip;
+      document.body.appendChild(tooltip);
+
+      element.addEventListener('mouseenter', (e) => {
+        const rect = element.getBoundingClientRect();
+        tooltip.style.left = rect.left + (rect.width / 2) - (tooltip.offsetWidth / 2) + 'px';
+        tooltip.style.top = rect.top - tooltip.offsetHeight - 8 + 'px';
+        tooltip.classList.add('tooltip-visible');
+      });
+
+      element.addEventListener('mouseleave', () => {
+        tooltip.classList.remove('tooltip-visible');
+      });
+    });
+  },
+
+  /**
+   * Initialize tabs
+   */
+  initTabs() {
+    const tabContainers = document.querySelectorAll('.tab-container');
+    
+    tabContainers.forEach(container => {
+      const tabs = container.querySelectorAll('.tab');
+      const tabContents = container.querySelectorAll('.tab-content');
+      
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.target;
+          
+          // Remove active class from all tabs and contents
+          tabs.forEach(t => t.classList.remove('active'));
+          tabContents.forEach(content => content.classList.remove('active'));
+          
+          // Add active class to clicked tab and target content
+          tab.classList.add('active');
+          const targetContent = container.querySelector(`[data-tab="${target}"]`);
+          if (targetContent) {
+            targetContent.classList.add('active');
+          }
+        });
+      });
+    });
+  },
+
+  /**
+   * Initialize accordions
+   */
+  initAccordions() {
+    const accordionItems = document.querySelectorAll('.accordion-item');
+    
+    accordionItems.forEach(item => {
+      const trigger = item.querySelector('.accordion-trigger');
+      const content = item.querySelector('.accordion-content');
+      
+      if (trigger && content) {
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.contains('open');
+          
+          // Close all other accordion items
+          accordionItems.forEach(otherItem => {
+            if (otherItem !== item) {
+              otherItem.classList.remove('open');
+              const otherContent = otherItem.querySelector('.accordion-content');
+              if (otherContent) {
+                otherContent.style.maxHeight = '0px';
+              }
+            }
+          });
+          
+          // Toggle current item
+          if (isOpen) {
+            item.classList.remove('open');
+            content.style.maxHeight = '0px';
+          } else {
+            item.classList.add('open');
+            content.style.maxHeight = content.scrollHeight + 'px';
+          }
+        });
+      }
+    });
+  },
+
+  /**
+   * Initialize modal dialogs
+   */
+  initModals() {
+    const modalTriggers = document.querySelectorAll('[data-modal]');
+    const modals = document.querySelectorAll('.modal');
+    
+    modalTriggers.forEach(trigger => {
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        const modalId = trigger.dataset.modal;
+        const modal = document.getElementById(modalId);
+        
+        if (modal) {
+          modal.classList.add('modal-open');
+          document.body.style.overflow = 'hidden';
+          
+          // Focus first focusable element
+          const firstFocusable = modal.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+          if (firstFocusable) {
+            firstFocusable.focus();
+          }
+        }
+      });
+    });
+    
+    // Close modal on backdrop click or escape key
+    modals.forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.remove('modal-open');
+          document.body.style.overflow = '';
+        }
+      });
+      
+      const closeButton = modal.querySelector('.modal-close');
+      if (closeButton) {
+        closeButton.addEventListener('click', () => {
+          modal.classList.remove('modal-open');
+          document.body.style.overflow = '';
+        });
+      }
+    });
+  }
+};
+
+// ===== Video Components =====
+const VideoComponents = {
+  /**
+   * Initialize video players
+   */
+  initVideoPlayers() {
+    const videoContainers = document.querySelectorAll('.video-container');
+    
+    videoContainers.forEach(container => {
+      const iframe = container.querySelector('iframe');
+      const playButton = container.querySelector('.video-play-button');
+      
+      if (iframe && playButton) {
+        playButton.addEventListener('click', () => {
+          // Show iframe and hide play button
+          iframe.style.display = 'block';
+          playButton.style.display = 'none';
+          
+          // Add autoplay parameter to YouTube URLs
+          if (iframe.src.includes('youtube.com')) {
+            iframe.src = iframe.src + (iframe.src.includes('?') ? '&' : '?') + 'autoplay=1';
+          }
+          
+
+        });
+      }
+    });
+  },
+
+  /**
+   * Initialize lazy loading for videos
+   */
+  initVideoLazyLoading() {
+    const videoElements = document.querySelectorAll('video[data-src]');
+    
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const video = entry.target;
+            video.src = video.dataset.src;
+            video.load();
+            observer.unobserve(video);
+          }
+        });
+      });
+
+      videoElements.forEach(video => {
+        observer.observe(video);
+      });
+    }
+  }
+};
+
+// ===== Search Components =====
+const SearchComponents = {
+  /**
+   * Initialize search functionality
+   */
+  initSearch() {
+    const searchInput = document.querySelector('.search-input');
+    const searchResults = document.querySelector('.search-results');
+    
+    if (!searchInput || !searchResults) return;
+    
+    let searchTimeout;
+    
+    searchInput.addEventListener('input', (e) => {
+      clearTimeout(searchTimeout);
+      const query = e.target.value.trim();
+      
+      if (query.length < 2) {
+        searchResults.style.display = 'none';
+        return;
+      }
+      
+      searchTimeout = setTimeout(() => {
+        this.performSearch(query, searchResults);
+      }, 300);
+    });
+    
+    // Close search results when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+        searchResults.style.display = 'none';
+      }
+    });
+  },
+
+  /**
+   * Perform search
+   */
+  async performSearch(query, resultsContainer) {
+    // Simulate search (replace with actual search implementation)
+    const mockResults = [
+      { title: 'IndexTTS2 Technology', url: '/technology.html', excerpt: 'Learn about the revolutionary three-module architecture...' },
+      { title: 'Performance Benchmarks', url: '/performance.html', excerpt: 'See how IndexTTS2 outperforms competitors...' },
+      { title: 'Applications', url: '/applications.html', excerpt: 'Discover real-world use cases and applications...' }
+    ].filter(result => 
+      result.title.toLowerCase().includes(query.toLowerCase()) ||
+      result.excerpt.toLowerCase().includes(query.toLowerCase())
+    );
+    
+    if (mockResults.length > 0) {
+      resultsContainer.innerHTML = mockResults.map(result => `
+        <div class="search-result">
+          <a href="${result.url}">
+            <h4>${result.title}</h4>
+            <p>${result.excerpt}</p>
+          </a>
+        </div>
+      `).join('');
+      resultsContainer.style.display = 'block';
+    } else {
+      resultsContainer.innerHTML = '<div class="search-result">No results found</div>';
+      resultsContainer.style.display = 'block';
+    }
+  }
+};
+
+// ===== Notification Components =====
+const Notifications = {
+  /**
+   * Show notification
+   */
+  show(message, type = 'info', duration = 5000) {
+    const notification = document.createElement('div');
+    notification.className = `notification notification-${type}`;
+    notification.innerHTML = `
+      <div class="notification-content">
+        <span class="notification-message">${message}</span>
+        <button class="notification-close">&times;</button>
+      </div>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Animate in
+    setTimeout(() => {
+      notification.classList.add('notification-visible');
+    }, 100);
+    
+    // Close button
+    const closeButton = notification.querySelector('.notification-close');
+    closeButton.addEventListener('click', () => {
+      this.hide(notification);
+    });
+    
+    // Auto hide
+    if (duration > 0) {
+      setTimeout(() => {
+        this.hide(notification);
+      }, duration);
+    }
+    
+    return notification;
+  },
+
+  /**
+   * Hide notification
+   */
+  hide(notification) {
+    notification.classList.remove('notification-visible');
+    setTimeout(() => {
+      if (notification.parentNode) {
+        notification.parentNode.removeChild(notification);
+      }
+    }, 300);
+  },
+
+  /**
+   * Show success notification
+   */
+  success(message, duration) {
+    return this.show(message, 'success', duration);
+  },
+
+  /**
+   * Show error notification
+   */
+  error(message, duration) {
+    return this.show(message, 'error', duration);
+  },
+
+  /**
+   * Show warning notification
+   */
+  warning(message, duration) {
+    return this.show(message, 'warning', duration);
+  }
+};
+
+// ===== Loading Components =====
+const LoadingComponents = {
+  /**
+   * Show loading spinner
+   */
+  show(container) {
+    const spinner = document.createElement('div');
+    spinner.className = 'loading-spinner';
+    spinner.innerHTML = `
+      <div class="spinner"></div>
+      <p>Loading...</p>
+    `;
+    
+    if (container) {
+      container.appendChild(spinner);
+    } else {
+      document.body.appendChild(spinner);
+    }
+    
+    return spinner;
+  },
+
+  /**
+   * Hide loading spinner
+   */
+  hide(spinner) {
+    if (spinner && spinner.parentNode) {
+      spinner.parentNode.removeChild(spinner);
+    }
+  }
+};
+
+// ===== Initialize Components =====
+document.addEventListener('DOMContentLoaded', () => {
+  // Initialize charts if Chart.js is available
+  if (typeof Chart !== 'undefined') {
+    Charts.initPerformanceCharts();
+  }
+  
+  // Initialize animations
+  Animations.initScrollAnimations();
+  Animations.initCounterAnimations();
+  Animations.initProgressAnimations();
+  
+  // Initialize interactive components
+  Interactive.initTooltips();
+  Interactive.initTabs();
+  Interactive.initAccordions();
+  Interactive.initModals();
+  
+  // Initialize video components
+  VideoComponents.initVideoPlayers();
+  VideoComponents.initVideoLazyLoading();
+  
+  // Initialize search
+  SearchComponents.initSearch();
 });
 
-// 导出组件对象
-window.Components = Components; 
+// ===== Export for global access =====
+window.IndexTTS2Charts = Charts;
+window.IndexTTS2Animations = Animations;
+window.IndexTTS2Interactive = Interactive;
+window.IndexTTS2Video = VideoComponents;
+window.IndexTTS2Search = SearchComponents;
+window.IndexTTS2Notifications = Notifications;
+window.IndexTTS2Loading = LoadingComponents; 

@@ -1,38 +1,37 @@
 {
     "site": {
-        "name": "网站名称",
-        "title": "网站标题",
-        "description": "网站描述 - 请替换为您的网站描述",
-        "url": "https://example.com",
-        "language": "zh-CN",
+        "name": "IndexTTS2",
+        "title": "IndexTTS2 - Breakthrough Emotionally Expressive & Duration-Controlled Zero-Shot TTS System",
+        "description": "IndexTTS2 is a revolutionary zero-shot text-to-speech system with precise duration control and emotional expressiveness. Experience the future of AI voice synthesis.",
+        "url": "https://indextts2.online",
+        "language": "en-US",
         "charset": "UTF-8",
-        "author": "网站作者",
-        "keywords": ["关键词1", "关键词2", "关键词3"],
-        "logo": "/assets/images/logo.svg",
+        "author": "IndexTTS2 Team",
+        "keywords": ["IndexTTS2", "text to speech", "TTS system", "zero-shot TTS", "voice cloning", "emotion control", "duration control", "AI voice synthesis", "autoregressive TTS", "GPT latent representations"],
+        "logo": "/assets/images/logo.png",
         "favicon": "/assets/icons/favicon.ico"
     },
     "contact": {
-        "email": "info@example.com",
-        "phone": "+86 123 4567 8900",
+        "email": "contact@indextts2.online",
+        "phone": "",
         "address": {
-            "street": "示例大厦 1001室",
-            "city": "北京市",
-            "region": "朝阳区",
-            "country": "中国",
-            "postalCode": "100000"
+            "street": "",
+            "city": "",
+            "region": "",
+            "country": "Global",
+            "postalCode": ""
         },
         "social": {
-            "facebook": "",
+            "github": "https://github.com/index-tts/index-tts2",
+            "reddit": "https://www.reddit.com/r/LocalLLaMA/",
             "twitter": "",
-            "instagram": "",
-            "linkedin": "",
             "youtube": "",
-            "wechat": ""
+            "discord": ""
         }
     },
     "seo": {
-        "googleAnalytics": "",
-        "googleTagManager": "",
+        "googleAnalytics": "G-GK0T01C8RD",
+        "googleTagManager": null,
         "baiduAnalytics": "",
         "sitemap": "/sitemap.xml",
         "robots": "/robots.txt",
@@ -74,7 +73,7 @@
     },
     "theme": {
         "primaryColor": "#2563eb",
-        "secondaryColor": "#64748b",
+        "secondaryColor": "#7c3aed",
         "accentColor": "#f59e0b",
         "backgroundColor": "#ffffff",
         "textColor": "#1e293b",
@@ -93,7 +92,7 @@
     "forms": {
         "contactForm": {
             "enabled": true,
-            "fields": ["name", "email", "phone", "subject", "message"],
+            "fields": ["name", "email", "subject", "message"],
             "validation": true,
             "captcha": false,
             "emailNotification": true
@@ -109,14 +108,14 @@
             "enabled": false,
             "apiKey": "",
             "center": {
-                "lat": 39.9042,
-                "lng": 116.4074
+                "lat": 0,
+                "lng": 0
             },
             "zoom": 15
         },
         "payment": {
             "enabled": false,
-            "providers": ["stripe", "paypal", "alipay", "wechatpay"]
+            "providers": ["stripe", "paypal"]
         },
         "chat": {
             "enabled": false,

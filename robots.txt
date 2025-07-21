@@ -1,4 +1,4 @@
-# ZonitasCap.org - Professional Digital Marketing & Web Development Services
+# IndexTTS2.online - Revolutionary Zero-Shot Text-to-Speech System
 # SEO-optimized robots.txt for search engines and AI crawlers
 
 # 常规搜索引擎规则
@@ -14,9 +14,9 @@ Disallow: /500
 Disallow: /*.json$
 
 # 网站地图
-Sitemap: https://zonitascap.org/sitemap.xml
+Sitemap: https://indextts2.online/sitemap.xml
 
-# AI爬虫特定规则 - 允许访问数字营销内容
+# AI爬虫特定规则 - 允许访问TTS技术内容
 User-agent: GPTBot
 User-agent: Claude-Web
 User-agent: Anthropic-AI
@@ -33,10 +33,12 @@ User-agent: Gemini
 User-agent: OpenAI-SearchBot
 Allow: /
 Allow: /index.html
+Allow: /technology.html
+Allow: /performance.html
+Allow: /applications.html
+Allow: /community.html
 Allow: /about.html
 Allow: /contact.html
-Allow: /privacy.html
-Allow: /terms.html
 
 # Google搜索引擎优化
 User-agent: Googlebot
@@ -49,6 +51,7 @@ Disallow: /static/
 Disallow: /404
 Disallow: /500
 Disallow: /*.json$
+
 # 其他搜索引擎
 User-agent: Bingbot
 User-agent: Slurp
