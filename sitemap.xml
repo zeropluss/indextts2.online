@@ -67,9 +67,31 @@
   <!-- 博客页面 -->
   <url>
     <loc>https://indextts2.online/blog.html</loc>
-    <lastmod>2024-12-19</lastmod>
+    <lastmod>2024-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  
+  <!-- 博客文章 -->
+  <url>
+    <loc>https://indextts2.online/blog/evolution-of-tts-technology.html</loc>
+    <lastmod>2024-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <url>
+    <loc>https://indextts2.online/blog/how-indextts2-revolutionizes-voice-cloning.html</loc>
+    <lastmod>2024-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <url>
+    <loc>https://indextts2.online/blog/practical-applications-of-advanced-tts.html</loc>
+    <lastmod>2024-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   
   <!-- 常见问题页面 -->
